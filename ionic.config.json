@@ -1,0 +1,7 @@
+{
+  "name": "peor-es-nada-avisos",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
