@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+import { provideRouter } from '@angular/router';
+import { provideIonicAngular } from '@ionic/angular';
 
-import { HomePageModule } from './home.module';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
@@ -10,7 +10,8 @@ describe('HomePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomePageModule, RouterModule.forRoot([])]
+      imports: [HomePage],
+      providers: [provideRouter([]), provideIonicAngular()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);

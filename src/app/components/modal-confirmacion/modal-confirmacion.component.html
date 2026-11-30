@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Confirmar eliminación</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancelar()" aria-label="Cerrar">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="confirmacion-contenedor">
+    <ion-icon name="warning-outline" color="danger" class="icono-alerta"></ion-icon>
+    <h2>¿Deseas eliminar esta publicación?</h2>
+    <p *ngIf="tituloAviso" class="titulo-destacado">"{{ tituloAviso }}"</p>
+    <p class="mensaje-advertencia">
+      Esta acción es irreversible y el aviso se eliminará de forma permanente.
+    </p>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-padding">
+  <div class="acciones-modal">
+    <ion-button expand="block" fill="outline" color="medium" (click)="cancelar()">
+      Cancelar
+    </ion-button>
+    <ion-button expand="block" color="danger" (click)="confirmarEliminacion()">
+      <ion-icon slot="start" name="trash-outline"></ion-icon>
+      Sí, eliminar
+    </ion-button>
+  </div>
+</ion-footer>

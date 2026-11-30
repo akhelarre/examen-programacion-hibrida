@@ -27,6 +27,9 @@ module.exports = tseslint.config(
   {
     files: ["**/*.html"],
     extends: [...angular.configs.templateRecommended],
-    rules: {},
+    rules: {
+      // La pauta exige el uso de directivas estructurales (*ngFor / *ngIf)
+      "@angular-eslint/template/prefer-control-flow": "off",
+    },
   }
 );

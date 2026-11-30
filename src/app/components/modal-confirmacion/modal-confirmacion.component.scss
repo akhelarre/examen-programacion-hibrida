@@ -1,0 +1,29 @@
+.confirmacion-contenedor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.icono-alerta {
+  font-size: 64px;
+  margin-bottom: 12px;
+}
+
+.titulo-destacado {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 8px 0;
+}
+
+.mensaje-advertencia {
+  color: var(--ion-color-medium);
+  max-width: 340px;
+}
+
+.acciones-modal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}

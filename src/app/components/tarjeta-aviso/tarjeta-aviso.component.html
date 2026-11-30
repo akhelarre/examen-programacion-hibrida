@@ -1,0 +1,25 @@
+<ion-item lines="full" class="aviso-item">
+  <ion-thumbnail slot="start" class="aviso-miniatura" *ngIf="aviso.imagen">
+    <ion-img [src]="aviso.imagen" [alt]="aviso.titulo"></ion-img>
+  </ion-thumbnail>
+
+  <div slot="start" class="aviso-sin-imagen" *ngIf="!aviso.imagen">
+    <ion-icon name="image-outline"></ion-icon>
+  </div>
+
+  <ion-label class="ion-text-wrap">
+    <h2 class="aviso-titulo">{{ aviso.titulo }}</h2>
+    <p class="aviso-descripcion">{{ aviso.descripcion }}</p>
+    <p class="aviso-fecha">{{ aviso.fecha | date:'yyyy-MM-dd' }}</p>
+  </ion-label>
+
+  <ion-button
+    slot="end"
+    fill="clear"
+    color="danger"
+    aria-label="Eliminar publicación"
+    (click)="onEliminarClick()"
+  >
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>

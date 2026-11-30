@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formularioAviso" (ngSubmit)="guardarPublicacion()" novalidate>
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Título"
+          labelPlacement="stacked"
+          placeholder="Ej: Mascota perdida en Plaza Central"
+          formControlName="titulo"
+        ></ion-input>
+      </ion-item>
+      <div class="mensajes-validacion">
+        <ion-text color="danger" *ngIf="mostrarError('titulo', 'required')">
+          <small>El título de la publicación es obligatorio.</small>
+        </ion-text>
+        <ion-text color="danger" *ngIf="mostrarError('titulo', 'minlength')">
+          <small>El título debe contener al menos 5 caracteres.</small>
+        </ion-text>
+      </div>
+
+      <div class="seccion-camara ion-margin-vertical">
+        <ion-button
+          type="button"
+          fill="outline"
+          (click)="capturarFotografia()"
+        >
+          <ion-icon slot="start" name="camera-outline"></ion-icon>
+          FOTOGRAFÍA
+        </ion-button>
+
+        <div class="vista-previa" *ngIf="imagenCapturada">
+          <ion-img
+            [src]="imagenCapturada"
+            alt="Fotografía capturada para la publicación"
+          ></ion-img>
+          <ion-button
+            type="button"
+            fill="clear"
+            color="danger"
+            size="small"
+            (click)="quitarFotografia()"
+          >
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Quitar fotografía
+          </ion-button>
+        </div>
+      </div>
+
+      <ion-item>
+        <ion-textarea
+          label="Descripción"
+          labelPlacement="stacked"
+          placeholder="Describe con detalle el aviso comunitario (mínimo 20 caracteres)..."
+          [rows]="4"
+          formControlName="descripcion"
+        ></ion-textarea>
+      </ion-item>
+      <div class="mensajes-validacion">
+        <ion-text color="danger" *ngIf="mostrarError('descripcion', 'required')">
+          <small>La descripción de la publicación es obligatoria.</small>
+        </ion-text>
+        <ion-text color="danger" *ngIf="mostrarError('descripcion', 'minlength')">
+          <small>La descripción debe contener al menos 20 caracteres.</small>
+        </ion-text>
+      </div>
+    </ion-list>
+
+    <ion-button
+      type="submit"
+      expand="block"
+      class="ion-margin-top"
+    >
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      GUARDAR
+    </ion-button>
+  </form>
+</ion-content>

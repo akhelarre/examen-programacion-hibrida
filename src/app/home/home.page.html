@@ -1,20 +1,28 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Publicaciones</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-list *ngIf="avisos.length > 0">
+    <app-tarjeta-aviso
+      *ngFor="let itemAviso of avisos; trackBy: trackById"
+      [aviso]="itemAviso"
+      (solicitarEliminar)="abrirModalConfirmacion($event)"
+    ></app-tarjeta-aviso>
+  </ion-list>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="estado-vacio ion-padding" *ngIf="avisos.length === 0">
+    <ion-icon name="megaphone-outline" class="icono-vacio"></ion-icon>
+    <h2>No hay publicaciones registradas</h2>
+    <p>Crea el primer aviso comunitario de "Peor es Nada" presionando el botón +.</p>
+    <ion-button routerLink="/crear-aviso">Crear aviso</ion-button>
   </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/crear-aviso" aria-label="Crear nueva publicación">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
